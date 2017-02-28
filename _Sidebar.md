@@ -1,3 +1,3 @@
 * [Documento de Requerimientos](Documento de Requerimientos)
-* [Listado de Requerimientos](Listado de Requerimientos)
-* [Documentación Caso de Uso](Documentación Caso de Uso)
+* [Listado de Requerimientos Funcionales](Listado de Requerimientos)
+* [Documentación un Caso de Uso](Documentación Caso de Uso)
