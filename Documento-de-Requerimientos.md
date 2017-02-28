@@ -1,4 +1,6 @@
 # Documento de Especificación de Requerimientos
+|Elemento| Descripción|
+|------|----|
 |Versión	1.0 |Inicial Básica|
 |Fecha	|Marzo 15 de 2008|
 |Autor	|Grupo Los 5 Magníficos|
