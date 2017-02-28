@@ -12,4 +12,18 @@ Este sistema se ocupará solo de la venta de los libros.
 
 [Requerimientos Funcionales](Listado de Requerimientos)
 
+## Reglas de negocio
+No existen dos libros con el mismo ISBN
+No se puede eliminar un autor si tiene algún libro registrado
+Requerimientos No Funcionales
+Algunos requerimientos no funcionales, relacionados con atributos de calidad son:
 
+El software debe soportar varios usuarios trabajando simultáneamente
+La interface usuario debe ser muy intuitiva y agradable.
+## Otras Restricciones
+Entre los otros requerimientos, están
+
+El software deberá funcionar en servidores de aplicaciones Glassfish 4.x y servidores de bases de datos MySQL
+la integración continua debe hacerse con Jenkins
+La administración de versiones debe hacerse en Github
+:
