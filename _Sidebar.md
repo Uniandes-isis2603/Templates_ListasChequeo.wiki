@@ -6,4 +6,5 @@
 
 # Documentación API REST
 
-* [API REST](api rest)
+* [Listado API REST](api rest)
+* [API REST de un recurso](apirestrecurso)
