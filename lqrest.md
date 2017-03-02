@@ -2,7 +2,7 @@
 
 
 |Elemento por revisar|Descripción|Comentario |
-|--------------------|-----------|-----------|
+:--------------------|:------------|:--------------------|
 | **DTO: Cada clase DTO debe:**| | |
 | - Implementar serializable| | |
 | - Estar anotada con ``@XmlRotElement``|  |
@@ -18,4 +18,4 @@
 | - Cada método recibe DTOS y llama a la lógica con entities| | |
 | - La lógica retorna entities y el método del recurso lo convierte a DTO| | |
 | - Exceptions: | - En la signatura del método definir la excepción que venga de la lógica | |
-|               | - Si es un error de que el recurso no existe (por ejemplo Get estudiantes/1 y el estudainte 1 no existe) disparar WebApplicationException| 
+|               | - Si es un error de que el recurso no existe (por ejemplo `Get /estudiantes/123` y el estudiante 123 no existe) disparar WebApplicationException| 
