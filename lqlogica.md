@@ -1,0 +1,1 @@
+# Lista de Chequeo de la Implementación Lógica
