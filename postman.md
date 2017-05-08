@@ -34,18 +34,32 @@ Descargue las colecciones previamente creadas en **postman**.
 
 ![exportar](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/postman_export.png)
 
-La manera en que **postman** y **newman** utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente. **Solo en las peticiones GET**
+La manera en que **postman** y **newman** utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente.
+Para editarlo abra el archivo de colecciones previamente descargado y edite los headers de las peticiones **GET**
 
 ```javascript
 	"request": {
 		      "url": "{{host}}/bakers/{{new_id}}",
                       "method": "GET", 
-		      "header": [], // los headers se envían vacios 
+		      "header": [], // los headers se envían vacíos 
 		      "body": {}, 
 		      "description": "baker instance"
 			},
 		      "response": []
 		}
 ```
+Ahora que ha editado la colección puede validarla en la línea de comandos.
+
+```shell
+c:/>newman run sample-collection.json
+```
+
+Si la colección depende de un `environment` creado en postman debe incluirlo en el comando
+
+```shell
+c:/>newman run sample-collection.json -e sample_environment.json
+```
+**newman** ejecutará las colecciones y obtendrá los resultados en la linea de comandos. **la aplicación debe estar corriendo**
+
 
 
