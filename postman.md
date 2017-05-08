@@ -34,15 +34,14 @@ Descargue las collecciones previamente creadas en `postman`.
 
 ![exportar](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/postman_export.png)
 
-La manera en que `postman` y `newman` utilizan los headers de las peticiones HTTP Get, varia y debemos hacer unos ajustes para que se ejecuten normalmente.
+La manera en que `postman` y `newman` utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente. **Solo en las peticiones GET**
 
 ```javascript
 	"request": {
 		      "url": "{{host}}/bakers/{{new_id}}
-```                   `"method": "GET",` 
-```javascript 
-		      "header": [], 
-		      "body": {},
+                      "method": "GET", 
+		      "header": [], // los headers se envian vacios 
+		      "body": {}, 
 		      "description": "baker instance"
 			},
 		      "response": []
