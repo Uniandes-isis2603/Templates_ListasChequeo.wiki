@@ -31,10 +31,21 @@ c:/>newman run -h
 ```
 ### Preparación de colecciones para la ejecución con Newman
 Descargue las collecciones previamente creadas en `postman`.
+
 ![exportar](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/postman_export.png)
 
+La manera en que `postman` y `newman` utilizan los headers de las peticiones HTTP Get, varia y debemos hacer unos ajustes para que se ejecuten normalmente.
 
-La manera en que `postman` y `newman` utilizan los headers de las peticiones HTTP Get varia y debemos hacer unos ajustes para que se ejecuten normalmente.
-
+```javascript
+	"request": {
+		      "url": "{{host}}/bakers/{{new_id}}",
+		     ` "method": "GET",`
+		      "header": [], 
+		      "body": {},
+		      "description": "baker instance"
+			},
+		      "response": []
+		}
+```
 
 
