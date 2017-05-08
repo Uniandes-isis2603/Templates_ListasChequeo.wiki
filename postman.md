@@ -12,16 +12,16 @@
 * Glassfish 
 
 ### Instalación Nodejs
-Para ejecutar `newman` como módulo de Nodejs debe verificar que tenga `nodejs` instalado, puede hacerlo verificando la versión en la linea de comandos. 
+Para ejecutar **newman** como módulo de Nodejs debe verificar que tenga **nodejs** instalado, puede hacerlo verificando la versión en la linea de comandos. 
 ```shell
 c:\> node -v
 v6.9.5
 ```
-las distribuciones de `nodejs` vienen con `npm` que es el gestor de paquetes que necesitamos para la instalación de `newman`
-si no tiene `nodejs` instalado, puede conseguir la distribución para su sistema operativo [aqui](https://nodejs.org/es/download/)
+las distribuciones de **nodejs** vienen con **npm** que es el gestor de paquetes que necesitamos para la instalación de **newman**
+si no tiene **nodejs** instalado, puede conseguir la distribución para su sistema operativo [aqui](https://nodejs.org/es/download/)
 
 ### Instalación de Newman
-Una vez haya verificado que tiene `nodejs` instalado, continuamos con la instalación de `newman`, para esto vaya a la linea de comandos. 
+Una vez haya verificado que tiene **nodejs** instalado, continuamos con la instalación de **newman**, para esto vaya a la linea de comandos. 
 ```shell
 c:/>npm install newman --global 
 ``` 
@@ -30,17 +30,17 @@ Verifique la instalación y revise los comandos disponibles.
 c:/>newman run -h
 ```
 ### Preparación de colecciones para la ejecución con Newman
-Descargue las collecciones previamente creadas en `postman`.
+Descargue las colecciones previamente creadas en **postman**.
 
 ![exportar](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/postman_export.png)
 
-La manera en que `postman` y `newman` utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente. **Solo en las peticiones GET**
+La manera en que **postman** y **newman** utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente. **Solo en las peticiones GET**
 
 ```javascript
 	"request": {
 		      "url": "{{host}}/bakers/{{new_id}}",
                       "method": "GET", 
-		      "header": [], // los headers se envian vacios 
+		      "header": [], // los headers se envían vacios 
 		      "body": {}, 
 		      "description": "baker instance"
 			},
