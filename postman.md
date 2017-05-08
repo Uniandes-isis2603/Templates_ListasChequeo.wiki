@@ -68,16 +68,19 @@ c:/>newman run sample-collection.json -e sample_environment.json
 
 ## Ejecución de Newman como módulo de Nodejs
 
-**newman** puede se facilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. 
+**newman** puede se fácilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. 
 ```javascript
+
 var newman = require('newman'); // require newman in your project 
  
-
 newman.run({
-    collection: require('./sample-collection.json'),
-    reporters: 'cli'
+    collection: require('sample-collection.json'),
+    environment: require('sample-environment.json'),
 }, function (err) {
     if (err) { throw err; }
     console.log('collection run complete!');
 });
 ```
+
+
+
