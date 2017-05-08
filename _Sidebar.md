@@ -15,3 +15,4 @@
 * [Implementación Lógica](lqlogica)
 
 #Tutorial Postman
+* [Correr colecciones Postman con Maven](postman)
