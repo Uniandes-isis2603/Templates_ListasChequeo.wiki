@@ -12,12 +12,15 @@
 * Glassfish 
 
 ### Instalación Nodejs
-Para ejecutar Newman como módulo de Nodejs debe verificar que tenga Nodejs instalado, puede hacerlo verificando la versión en la linea de comandos.
+Para ejecutar Newman como módulo de Nodejs debe verificar que tenga `nodejs` instalado, puede hacerlo verificando la versión en la linea de comandos. 
 ```shell
 c:\> node -v
 v6.9.5
 ```
-Si no tiene Nodejs instalado puede conseguir la distribución para su sistema operativo [aqui](https://nodejs.org/es/download/)
+las distribuciones de node vienen con `npm` que es el package manager que necesitamos para la instalación de `newman`
+si no tiene `nodejs` instalado, puede conseguir la distribución para su sistema operativo [aqui](https://nodejs.org/es/download/)
+
+### 
 
 
 
