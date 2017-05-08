@@ -7,8 +7,8 @@
 * Preparación de colecciones para la ejecución con Newman
 * Ejecución de Newman en linea de comandos
 * Ejecución de Newman como módulo de Nodejs
-* Maven lifecycle
-* Maven plugin
+* Maven lifecycle configuración del archivo pom.xml
+* Maven  exec plugin
 * Glassfish 
 
 ### Instalación Nodejs
@@ -81,6 +81,66 @@ newman.run({
     console.log('collection run complete!');
 });
 ```
+## Maven lifecycle
+**maven** permite que se ejecuten tareas dentro del ciclo de vida definido en `pom.xml`. para la ejecución de nuestra prueba con **newman** debemos hacer referencia a la fase `package` en el plugin de ejecución para que nuestras tareas se ejecuten cuando exista el *.war. 
+```html
+<plugin>
+  <artifactId>exec-maven-plugin</artifactId>
+  <groupId>org.codehaus.mojo</groupId>
+  <version>1.6.0</version>
+  <executions>
+<execution>
+          <goals>
+              
+              <goal>exec</goal>
+             
+          </goals>
+          <id>exec-glassfish</id>
+          <phase>package</phase>  
+          <configuration>
+              <executable>/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat</executable>
+            <arguments>
+                <argument>start-domain</argument>            
+            </arguments>
+          </configuration>
+              </execution> 
+                    <execution>
+                        <id>exec-node-newman</id>
+                        <phase>package</phase>
+                        <configuration>
+                            <executable>
+                                node
+                            </executable>
+                            <arguments>
+                                <argument>
+                                    /Users/Asistente/AppData/Roaming/npm/collection_runner.js
+                                </argument>  
+                            </arguments>
+                        </configuration>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <id>stop-glassfish</id>
+                        <phase>package</phase>
+                        <configuration>
+                            <executable>/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat</executable>
+                            <arguments>
+                                <argument>stop-domain</argument>
+                            </arguments>
+                        </configuration>
+                    </execution> 
+                </executions>
+            </plugin>       
+```
+
+
+
+
 
 
 
