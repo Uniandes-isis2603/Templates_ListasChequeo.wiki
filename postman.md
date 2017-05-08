@@ -38,7 +38,7 @@ La manera en que `postman` y `newman` utilizan los headers de las peticiones HTT
 
 ```javascript
 	"request": {
-		      "url": "{{host}}/bakers/{{new_id}}
+		      "url": "{{host}}/bakers/{{new_id}}",
                       "method": "GET", 
 		      "header": [], // los headers se envian vacios 
 		      "body": {}, 
