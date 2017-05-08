@@ -82,7 +82,7 @@ newman.run({
 });
 ```
 ## Maven lifecycle
-**maven** permite que se ejecuten tareas dentro del ciclo de vida definido en `pom.xml`. para la ejecución de nuestra prueba con **newman** debemos hacer referencia a la fase `package` en el plugin de ejecución para que nuestras tareas se ejecuten cuando exista el *.war. 
+**maven** permite que se ejecuten tareas dentro del ciclo de vida definido en `pom.xml`. Para la ejecución de nuestra prueba con **newman** debemos hacer referencia a la fase `package` en el plugin de ejecución para que nuestras tareas se ejecuten cuando exista el *.war. 
 ```html
 <plugin>
   <artifactId>exec-maven-plugin</artifactId>
@@ -136,6 +136,13 @@ newman.run({
            </plugin>       
 ```
 
+## Maven exec plugin
+
+Para a ejecución  de las pruebas necesitamos definir las siguientes tareas en el plugin de ejecución.
+
+• Desplegar la aplicación
+• correr el archivo nodejs 
+• apagar el servidor 
 
 
 
