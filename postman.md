@@ -61,5 +61,5 @@ c:/>newman run sample-collection.json -e sample_environment.json
 ```
 **newman** ejecutará las colecciones y obtendrá los resultados en la linea de comandos. **la aplicación debe estar corriendo**
 
-
+![newman terminal](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/lineacomandos.png)
 
