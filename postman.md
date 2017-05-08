@@ -30,7 +30,7 @@ Verifique la instalación y revise los comandos disponibles.
 c:/>newman run -h
 ```
 ### Preparación de colecciones para la ejecución con Newman
-Descargue la(s) collecciones previamente creadas en `postman`.
+Descargue las collecciones previamente creadas en `postman`.
 
 
 
