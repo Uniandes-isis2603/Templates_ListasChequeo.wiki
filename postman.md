@@ -140,9 +140,65 @@ newman.run({
 
 Para a ejecución  de las pruebas necesitamos definir las siguientes tareas en el plugin de ejecución.
 
-• Desplegar la aplicación
-• correr el archivo nodejs 
-• apagar el servidor 
+
+### Desplegar la aplicación
+```html
+<execution>
+          <goals>           
+              <goal>exec</goal>          
+          </goals>
+          <id>exec-glassfish</id>
+          <phase>package</phase>  
+          <configuration>
+              <executable>/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat</executable>
+            <arguments>
+                <argument>start-domain</argument>            
+            </arguments>
+          </configuration>
+              </execution> 
+```
+Se debe buscar el archivo ejecutable que en este caso para glassfish sería `/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat` y como argumento `start-domain` para desplegar el war obtenido en la fase `package` 
+
+* correr el archivo nodejs 
+```html
+  <execution>
+       <id>exec-node-newman</id>
+             <phase>package</phase>
+                <configuration>
+                   <executable>
+                         node
+                    </executable>
+                       <arguments>
+                           <argument>
+                               /Users/Asistente/AppData/Roaming/npm/collection_runner.js
+                           </argument>  
+                            </arguments>
+                        </configuration>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                  <execution>
+```
+En esta ejecución debemos definir `<executable>node</executable>` y pasar la ruta del archivo **node** como argumento
+* apagar el servidor 
+```html
+ <execution>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <id>stop-glassfish</id>
+                        <phase>package</phase>
+                        <configuration>
+                            <executable>/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat</executable>
+                            <arguments>
+                                <argument>stop-domain</argument>
+                            </arguments>
+                        </configuration>
+                    </execution> 
+```
+para que el servidor no interfiera en otras tareas programadas por último paramos el servidor con el paramentro `stop-domain`
+
 
 
 
