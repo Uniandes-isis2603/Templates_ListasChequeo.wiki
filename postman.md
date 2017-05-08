@@ -89,11 +89,9 @@ newman.run({
   <groupId>org.codehaus.mojo</groupId>
   <version>1.6.0</version>
   <executions>
-<execution>
-          <goals>
-              
-              <goal>exec</goal>
-             
+     <execution>
+          <goals>           
+              <goal>exec</goal>          
           </goals>
           <id>exec-glassfish</id>
           <phase>package</phase>  
@@ -135,7 +133,7 @@ newman.run({
                         </configuration>
                     </execution> 
                 </executions>
-            </plugin>       
+           </plugin>       
 ```
 
 
