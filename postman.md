@@ -39,7 +39,7 @@ La manera en que `postman` y `newman` utilizan los headers de las peticiones HTT
 ```javascript
 	"request": {
 		      "url": "{{host}}/bakers/{{new_id}}",
-		     ` "method": "GET",`
+		      ``` `"method": "GET",` ```javascript 
 		      "header": [], 
 		      "body": {},
 		      "description": "baker instance"
