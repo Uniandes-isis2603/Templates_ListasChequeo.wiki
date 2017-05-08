@@ -159,7 +159,8 @@ Para a ejecución  de las pruebas necesitamos definir las siguientes tareas en e
 ```
 Se debe buscar el archivo ejecutable que en este caso para glassfish sería `/Users/Asistente/GlassFish_Server/glassfish/bin/asadmin.bat` y como argumento `start-domain` para desplegar el war obtenido en la fase `package` 
 
-* correr el archivo nodejs 
+### Correr el archivo nodejs
+ 
 ```html
   <execution>
        <id>exec-node-newman</id>
@@ -180,8 +181,10 @@ Se debe buscar el archivo ejecutable que en este caso para glassfish sería `/Us
                     </execution>
                   <execution>
 ```
-En esta ejecución debemos definir `<executable>node</executable>` y pasar la ruta del archivo **node** como argumento
-* apagar el servidor 
+
+En esta ejecución debemos definir `<executable>node</executable>` y pasar la ruta del archivo **node** como argumento.
+
+### Apagar el servidor 
 ```html
  <execution>
          <goals>
