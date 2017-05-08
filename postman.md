@@ -48,6 +48,8 @@ Para editarlo abra el archivo de colecciones previamente descargado y edite los 
 		      "response": []
 		}
 ```
+## Ejecución de Newman en linea de comandos
+
 Ahora que ha editado la colección puede validarla en la línea de comandos.
 
 ```shell
@@ -59,7 +61,23 @@ Si la colección depende de un `environment` creado en postman debe incluirlo en
 ```shell
 c:/>newman run sample-collection.json -e sample_environment.json
 ```
-**newman** ejecutará las colecciones y obtendrá los resultados en la linea de comandos. **la aplicación debe estar corriendo**
+**newman** ejecutará las colecciones y obtendrá los resultados en la linea de comandos. 
+**la aplicación debe estar corriendo**
 
 ![newman terminal](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/lineacomandos.png)
 
+## Ejecución de Newman como módulo de Nodejs
+
+**newman** puede se facilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. 
+```javascript
+var newman = require('newman'); // require newman in your project 
+ 
+
+newman.run({
+    collection: require('./sample-collection.json'),
+    reporters: 'cli'
+}, function (err) {
+    if (err) { throw err; }
+    console.log('collection run complete!');
+});
+```
