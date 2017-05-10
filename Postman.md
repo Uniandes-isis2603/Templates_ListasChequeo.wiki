@@ -229,6 +229,12 @@ con `--disable-unicode` se pueden evitar los conflictos de codificación
                   <execution>
 ```
 
+output en netbeans 
+
+![netbeansOut](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/netbeansOutput.png)
+![netbensout](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/netbeansOutput2.png)
+
+
 
 
 
