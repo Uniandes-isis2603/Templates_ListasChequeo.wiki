@@ -267,6 +267,12 @@ Si al correr el test recibe `404 not found`, identifique el puerto donde se desp
 
  ![debug](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/debug.png)
 
+Si el puerto donde se despliegan las pruebas es diferente al que usted utilizó para las pruebas en postman puede agregar editar el puerto en el archivo de configuración de arquillian.
+
+```html
+
+```
+
   
 
  
