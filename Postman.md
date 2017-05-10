@@ -9,7 +9,7 @@
 * Ejecución de Newman como módulo de Nodejs
 * Maven lifecycle configuración del archivo pom.xml
 * Maven  exec plugin
-* Glassfish 
+* Netbeans 
 
 ### Instalación Nodejs
 Para ejecutar **newman** como módulo de Nodejs debe verificar que tenga **nodejs** instalado, puede hacerlo verificando la versión en la linea de comandos. 
@@ -202,7 +202,7 @@ En esta ejecución debemos definir `<executable>node</executable>` y pasar la ru
 ```
 para que el servidor no interfiera en otras tareas programadas por último paramos el servidor con el paramentro `stop-domain`
 
-### Output en Glassfish
+### Output en Netbeans
 
 Si tiene conflictos en la codificación de la salida por consola de netbeans, puede crear un archivo `bat` o `sh` según el sistema operativo que este utilizando e incluir los comandos para generar texto sin codificación.
 
@@ -229,7 +229,7 @@ con `--disable-unicode` se pueden evitar los conflictos de codificación
                   <execution>
 ```
 
-output en netbeans 
+`output`  
 
 ![netbeansOut](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/netbeansOutput.png)
 ![netbensout](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/netbeansOutput2.png)
