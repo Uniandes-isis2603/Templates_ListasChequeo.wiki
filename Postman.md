@@ -202,8 +202,37 @@ En esta ejecución debemos definir `<executable>node</executable>` y pasar la ru
 ```
 para que el servidor no interfiera en otras tareas programadas por último paramos el servidor con el paramentro `stop-domain`
 
+### Output en Glassfish
 
+Si tiene conflictos en la codificación de la salida por consola de netbeans puede crear un archivo `bat` o `sh` según el sistema operativo que este utilizando que este utilizando e incluir los comando para generar texto sin codificación.
 
+```shell
+/Users/Asistente/AppData/Roaming/npm/newman run /Users/Asistente/Documents/crud_bakers.postman_collection.json -e /Users/Asistente/Documents/bakery_dev.postman_environment.json --disable-unicode
+```
+con `--disable-unicode` se pueden evitar los conflictos de codificación
+
+### Cambio en el pom para ejecución de shell
+
+```html
+<execution>
+       <id>exec-node-newman</id>
+             <phase>package</phase>
+                <configuration>
+                   <executable>
+                         node
+                    </executable>
+                       <arguments>
+                           <argument>
+                               /Users/Asistente/AppData/Roaming/npm/collection_runner.js
+                           </argument>  
+                            </arguments>
+                        </configuration>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                  <execution>
+```
 
 
 
