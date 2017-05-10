@@ -265,7 +265,7 @@ En el test de la imagen anterior se utiliza `return ShrinkWrap.create(WebArchive
 
 Si al correr el test recibe `404 not found`, identifique el puerto donde se despliegan las pruebas, haciendo debug en su test.
 
-![debug](Templates_ListasChequeo/imagenes/debug.png)
+ ![debug](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/debug.png)
 
   
 
