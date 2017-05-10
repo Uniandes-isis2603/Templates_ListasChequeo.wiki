@@ -259,6 +259,17 @@ En el test de la imagen anterior se utiliza `return ShrinkWrap.create(WebArchive
 }
 ```
 
- `Runtime.getRuntime().exec()`  para ejecutar el archivo .bat que contiene los comandos para ejecutar `newman` y posteriormente capturar la salida del proceso en la consola de netbeans.
+ `Runtime.getRuntime().exec()`  para ejecutar el archivo .bat que contiene los comandos de `newman` y posteriormente capturar la salida del proceso en la consola de netbeans.
  
+### Verificación de test y configuración de arquillian
+
+Si al correr el test recibe `404 not found`, identifique el puerto donde se despliegan las pruebas, haciendo debug en su test.
+
+![debug](Templates_ListasChequeo/imagenes/debug.png)
+
+  
+
+ 
+
+
 
