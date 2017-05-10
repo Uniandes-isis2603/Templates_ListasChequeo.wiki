@@ -204,7 +204,7 @@ para que el servidor no interfiera en otras tareas programadas por último param
 
 ### Output en Glassfish
 
-Si tiene conflictos en la codificación de la salida por consola de netbeans puede crear un archivo `bat` o `sh` según el sistema operativo que este utilizando que este utilizando e incluir los comando para generar texto sin codificación.
+Si tiene conflictos en la codificación de la salida por consola de netbeans, puede crear un archivo `bat` o `sh` según el sistema operativo que este utilizando e incluir los comandos para generar texto sin codificación.
 
 ```shell
 /Users/Asistente/AppData/Roaming/npm/newman run /Users/Asistente/Documents/crud_bakers.postman_collection.json -e /Users/Asistente/Documents/bakery_dev.postman_environment.json --disable-unicode
@@ -215,17 +215,12 @@ con `--disable-unicode` se pueden evitar los conflictos de codificación
 
 ```html
 <execution>
-       <id>exec-node-newman</id>
+       <id>exec-shell-newman</id>
              <phase>package</phase>
                 <configuration>
                    <executable>
-                         node
+                        /Users/Asistente/Documents/jenkins/workspace/Bakery-head/Bakery/bakery-api/run.bat
                     </executable>
-                       <arguments>
-                           <argument>
-                               /Users/Asistente/AppData/Roaming/npm/collection_runner.js
-                           </argument>  
-                            </arguments>
                         </configuration>
                         <goals>
                             <goal>exec</goal>
