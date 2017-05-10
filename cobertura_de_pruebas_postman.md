@@ -237,17 +237,28 @@ public class BakerIT {
 
 ```
 
-En el test de la imagen anterior se utiliza `return ShrinkWrap.create(WebArchive.class,"bakery-api.war")` para crear el archivo war, en este caso el nombre ("bakery-api") con las peticiones de las colecciones postman.
+En el test de la imagen anterior se utiliza `return ShrinkWrap.create(WebArchive.class,"bakery-api.war")` para crear el archivo war, el nombre ("bakery-api") debe coincidir con las peticiones de las colecciones postman.
 
 `Ejemplo`
 ```javascript
-
+{
+  "id": "38405802-8de0-7d2a-6ac6-3bc59b162b42",
+  "name": "bakery_dev",
+  "values": [
+    {
+      "enabled": true,
+      "key": "host",
+      "value": "http://localhost:8080/bakery-api/api", // en el test bakery-api.war
+      "type": "text"
+    }
+  ],
+  "timestamp": 1491961929660,
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2017-04-12T01:59:44.703Z",
+  "_postman_exported_using": "Postman/4.10.7"
+}
 ```
 
-
-
-
- 
- `Runtime.getRuntime().exec()` para ejecutar el archivo .bat que contiene los comandos para ejecutar `newman` y posteriormente capturar la salida del proceso en la consola de netbeans.
+ `Runtime.getRuntime().exec()`  para ejecutar el archivo .bat que contiene los comandos para ejecutar `newman` y posteriormente capturar la salida del proceso en la consola de netbeans.
  
 
