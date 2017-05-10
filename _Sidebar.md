@@ -16,4 +16,4 @@
 
 #Tutorial Postman
 * [Correr colecciones Postman con Maven](postman)
-* [Obtener cobertura para pruebas Postman con Jacoco y arquillian](Cobertura de pruebas postman)
+* [Obtener cobertura para pruebas Postman con Jacoco y arquillian](cobertura de pruebas postman)
