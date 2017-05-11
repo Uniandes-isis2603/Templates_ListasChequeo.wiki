@@ -1,5 +1,5 @@
 # Templates
-##Requerimientos
+## Requerimientos
 * [Documento de Requerimientos](Documento_de_Requerimientos)
 * [Glosario de Términos](glosario)
 * [Listado de Requerimientos Funcionales](Listado-de-Requerimientos)
@@ -10,10 +10,10 @@
 * [Listado API REST](api rest)
 * [API REST de un recurso](apirestrecurso)
 
-#Listas de Chequeo
+# Listas de Chequeo
 * [Implementación Servicios Rest](lqrest)
 * [Implementación Lógica](lqlogica)
 
-#Tutorial Postman
+# Tutorial Postman
 * [Correr colecciones Postman con Maven](postman)
 * [Obtener cobertura para pruebas Postman con Jacoco y arquillian](cobertura_de_pruebas_postman)
