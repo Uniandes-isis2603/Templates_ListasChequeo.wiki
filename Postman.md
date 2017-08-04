@@ -30,7 +30,7 @@ Verifique la instalación y revise los comandos disponibles.
 c:/>newman run -h
 ```
 configure varible path para modulos de node
-![path](Templates_ListasChequeo/imagenes/Captura de pantalla 2017-08-04 a las 1.25.30 p.m..png)
+![path](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/path.png)
 
 ### Preparación de colecciones para la ejecución con Newman
 Descargue las colecciones previamente creadas en **postman**.
