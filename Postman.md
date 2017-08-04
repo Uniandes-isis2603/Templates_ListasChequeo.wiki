@@ -29,6 +29,9 @@ Verifique la instalación y revise los comandos disponibles.
 ```shell
 c:/>newman run -h
 ```
+configure varible path para modulos de node
+![path](Templates_ListasChequeo/imagenes/Captura de pantalla 2017-08-04 a las 1.25.30 p.m..png)
+
 ### Preparación de colecciones para la ejecución con Newman
 Descargue las colecciones previamente creadas en **postman**.
 
@@ -68,14 +71,15 @@ c:/>newman run sample-collection.json -e sample_environment.json
 
 ## Ejecución de Newman como módulo de Nodejs
 
-**newman** puede se fácilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. 
+**newman** puede se fácilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. **Incluya la ruta completa a los archivos(json) de colecciones y environment**
 ```javascript
 
 var newman = require('newman'); // require newman in your project 
  
 newman.run({
-    collection: require('sample-collection.json'),
-    environment: require('sample-environment.json'),
+
+    collection: require('sample-collection.json'), //incluya la ruta completa a los archivos de colecciones
+    environment: require('sample-environment.json'),//incluya la ruta completa a los archivos de colecciones
 }, function (err) {
     if (err) { throw err; }
     console.log('collection run complete!');
