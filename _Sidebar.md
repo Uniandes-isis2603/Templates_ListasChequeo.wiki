@@ -18,3 +18,6 @@
 # Tutorial Postman
 * [Correr colecciones Postman con Maven](postman)
 * [Obtener cobertura para pruebas Postman con Jacoco y arquillian](cobertura_de_pruebas_postman)
+* [Libreria postman](postman)
+* [Libreria postman con auth0](postman_y_auth0)
+
