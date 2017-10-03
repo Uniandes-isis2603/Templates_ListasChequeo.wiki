@@ -82,9 +82,9 @@ Repita la mismos pasos para las demas peticiones (PUT,DELETE,GET) hasta completa
 
 ## Colecciones en modo local
 
-* [Instalación Nodejs](#instalacion_nodejs) 
-* [Instalación Newman](#instalacion_newman)
-* [Preparación de colecciones para la ejecución con Newman](###preparacion_de_colecciones_para_la_ejecucion_con_newman)
+* Instalación Nodejs
+* Instalación Newman
+* Preparación de colecciones para la ejecución con Newman
 * Ejecución de Newman en linea de comandos
 * Ejecución de Newman como módulo de Nodejs
 
@@ -164,7 +164,93 @@ newman.run({
 ```
 
 ## Libreria postman
+Para ejecutar las pruebas desde un proyecto maven, incluya en la dependencia y el repositorio de la librería.
+
+*** incluya el repositorio en el parent pom.xml  
+```html
+<repositories>
+        <repository>
+            <id>csw-releases</id>
+            <name>csw release</name>
+            <url>http://157.253.238.75:8081/content/repositories/releases/</url>
+        </repository>
+    </repositories>
+```
+Ahora incluya la dependencia en el proyecto.api
+
+```html
+<dependency>
+            <groupId>co.edu.uniandes.csw</groupId>
+            <artifactId>postman-simple</artifactId>
+            <version>1.0</version>
+</dependency>
+```
+la librería `postman-simple` no incluye autenticación con auth0. Si su proyecto utiliza autenticación con `auth0-utils`, utilice la `postman` descrita a continuación.
+
+```html
+<dependency>
+            <groupId>co.edu.uniandes.csw</groupId>
+            <artifactId>postman-simple</artifactId>
+            <version>1.0</version>
+</dependency>
+```
+
 ## Postman y arquillian
+
+Para ejecutar el test es necesario desplegar el war del proyecto para que reciba las peticiones de las colecciones postman, para esto cree test con arquillian que permite el depliegue del war de la aplicación en un contenedor
+
+```java
+@RunWith(Arquillian.class)
+public class BookStoreIT {
+
+    @Deployment
+    public static WebArchive createDeployment() {
+        return ShrinkWrap.create(WebArchive.class, "backstepbystep-web.war")
+                // Se agrega las dependencias
+                .addAsLibraries(Maven.resolver().loadPomFromFile("pom.xml")
+                        .importRuntimeDependencies().resolve()
+                        .withTransitivity().asFile())
+                // Se agregan los compilados de los paquetes de servicios
+                .addPackage(BookResource.class.getPackage())
+                // El archivo que contiene la configuracion a la base de datos.
+                .addAsResource("META-INF/persistence.xml", "META-INF/persistence.xml")
+                // El archivo beans.xml es necesario para injeccion de dependencias.
+                .addAsWebInfResource(new File("src/main/webapp/WEB-INF/beans.xml"))
+                // El archivo web.xml es necesario para el despliegue de los servlets
+                .setWebXML(new File("src/main/webapp/WEB-INF/web.xml"));
+
+    }
+    /**
+     * Test para la colección de postman
+     */
+    @Test
+    public void postman() throws   IllegalArgumentException {
+        PostmanTestBuilder tp = new PostmanTestBuilder();
+        try {
+            `tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");`
+        } catch (IOException ex) {
+            Logger.getLogger(BookStoreIT.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        String desiredResult="0";
+       if( tp.getAssertions_failed() != null)
+          Assert.assertEquals(desiredResult,tp.getAssertions_failed());
+       if( tp.getIterations_failed() != null)
+           Assert.assertEquals(desiredResult,tp.getIterations_failed());
+       if ( tp.getPrerequest_scripts_failed() != null)
+           Assert.assertEquals(desiredResult,tp.getPrerequest_scripts_failed());
+       if( tp.getRequests_failed() != null)
+            Assert.assertEquals(desiredResult,tp.getRequests_failed());
+       if( tp.getTest_scripts_failed() != null)
+            Assert.assertEquals(desiredResult,tp.getTest_scripts_failed());
+    }
+
+}
+```
+
+
+
+
+
 ## Postman y auth0
 
 
