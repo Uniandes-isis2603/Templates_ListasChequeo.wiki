@@ -166,7 +166,7 @@ newman.run({
 ## Libreria postman
 Para ejecutar las pruebas desde un proyecto maven, incluya en la dependencia y el repositorio de la librería.
 
-*** incluya el repositorio en el parent pom.xml  
+**incluya el repositorio en el parent pom.xml** 
 ```html
 <repositories>
         <repository>
