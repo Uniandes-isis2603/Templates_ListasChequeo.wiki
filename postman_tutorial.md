@@ -84,7 +84,7 @@ Repita la mismos pasos para las demas peticiones (PUT,DELETE,GET) hasta completa
 
 * [Instalación Nodejs](#instalacion_nodejs) 
 * [Instalación Newman](#instalacion_newman)
-* [Preparación de colecciones para la ejecución con Newman](#preparacion_de_colecciones_para_la_ejecucion_con_newman)
+* [Preparación de colecciones para la ejecución con Newman](###preparacion_de_colecciones_para_la_ejecucion_con_newman)
 * Ejecución de Newman en linea de comandos
 * Ejecución de Newman como módulo de Nodejs
 
