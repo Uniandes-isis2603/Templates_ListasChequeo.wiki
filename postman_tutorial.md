@@ -197,7 +197,7 @@ la librería `postman-simple` no incluye autenticación con auth0. Si su proyect
 
 ## Postman y arquillian
 
-Para ejecutar el test es necesario desplegar el war del proyecto para que reciba las peticiones de las colecciones postman, para esto cree test con arquillian que permite el depliegue del war de la aplicación en un contenedor
+Para ejecutar el test es necesario desplegar el war del proyecto para que reciba las peticiones de las colecciones postman, para esto cree test con arquillian que permite el depliegue del war de la aplicación en un contenedor.
 
 ```java
 @RunWith(Arquillian.class)
@@ -227,11 +227,7 @@ public class BookStoreIT {
     public void postman() throws   IllegalArgumentException {
         PostmanTestBuilder tp = new PostmanTestBuilder();
         try {
-```
-
-            ` tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");`
-
-```java
+           tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");
         } catch (IOException ex) {
             Logger.getLogger(BookStoreIT.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -251,10 +247,99 @@ public class BookStoreIT {
 }
 ```
 
+La instrucción `tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");` sirve para especificar el nombre de la colección que se va a correr con `Newman`, la colección debe estar en la ruta `proyecto>proyecto.api>collections`.
 
+También puede especificar el environment .
 
+`tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection","postma_env");`
+
+**Los asserts que encuentra en el test se ejecutan contra la tabla de resultados de newman**
 
 
 ## Postman y auth0
 
+Para los proyectos que usan autenticación con la librería `auth0-utils`, debe utilizar la librería `postman`
 
+```html
+<dependency>
+            <groupId>co.edu.uniandes.csw</groupId>
+            <artifactId>postman</artifactId>
+            <version>1.0</version>
+</dependency>
+```
+Para ejecutar el test es necesario desplegar el war del proyecto para que reciba las peticiones de las colecciones postman, para esto cree test con arquillian que permite el depliegue del war de la aplicación en un contenedor.
+
+```java
+@RunWith(Arquillian.class)
+public class BookStoreIT {
+
+    @Deployment
+    public static WebArchive createDeployment() {
+        return ShrinkWrap.create(WebArchive.class, "backstepbystep-web.war")
+                // Se agrega las dependencias
+                .addAsLibraries(Maven.resolver().loadPomFromFile("pom.xml")
+                        .importRuntimeDependencies().resolve()
+                        .withTransitivity().asFile())
+                // Se agregan los compilados de los paquetes de servicios
+                .addPackage(BookResource.class.getPackage())
+                // El archivo que contiene la configuracion a la base de datos.
+                .addAsResource("META-INF/persistence.xml", "META-INF/persistence.xml")
+                // El archivo beans.xml es necesario para injeccion de dependencias.
+                .addAsWebInfResource(new File("src/main/webapp/WEB-INF/beans.xml"))
+                // El archivo web.xml es necesario para el despliegue de los servlets
+                .setWebXML(new File("src/main/webapp/WEB-INF/web.xml"));
+
+    }
+    /**
+     * Test para la colección de postman
+     */
+    @Test
+    public void postman() throws   IllegalArgumentException {
+        PostmanTestBuilder tp = new PostmanTestBuilder();
+        try {
+           tp.setTestWithLogin("backstepbystep-paso5.postman_collection","postman_env");
+        } catch (IOException ex) {
+            Logger.getLogger(BookStoreIT.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        String desiredResult="0";
+       if( tp.getAssertions_failed() != null)
+          Assert.assertEquals(desiredResult,tp.getAssertions_failed());
+       if( tp.getIterations_failed() != null)
+           Assert.assertEquals(desiredResult,tp.getIterations_failed());
+       if ( tp.getPrerequest_scripts_failed() != null)
+           Assert.assertEquals(desiredResult,tp.getPrerequest_scripts_failed());
+       if( tp.getRequests_failed() != null)
+            Assert.assertEquals(desiredResult,tp.getRequests_failed());
+       if( tp.getTest_scripts_failed() != null)
+            Assert.assertEquals(desiredResult,tp.getTest_scripts_failed());
+    }
+
+}
+```
+
+```json
+{
+	"values": [{
+		"type": "text",
+		"value": "test@test.com",
+		"enabled": true,
+		"key": "username"
+	}, {
+		"type": "text",
+		"value": "12345678",
+		"enabled": true,
+		"key": "password"
+	}, {
+		"type": "text",
+		"value": "http://localhost:8181/bakery-api/api",
+		"enabled": true,
+		"key": "host"
+	}],
+	"name": "auth0_dev",
+	"_postman_exported_using": "Postman/5.0.1",
+	"_postman_exported_at": "2017-06-24T23:06:21.203Z",
+	"id": "d98635ae-7293-0193-bb1a-9066dba4a402",
+	"_postman_variable_scope": "environment",
+	"timestamp": 1497218141355
+}
+```
