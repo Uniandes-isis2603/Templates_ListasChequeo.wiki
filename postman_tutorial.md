@@ -185,7 +185,7 @@ Ahora incluya la dependencia en el proyecto.api
             <version>1.0</version>
 </dependency>
 ```
-la librería `postman-simple` no incluye autenticación con auth0. Si su proyecto utiliza autenticación con `auth0-utils`, utilice la `postman` descrita a continuación.
+la librería `postman-simple` no incluye autenticación con auth0. Si su proyecto utiliza autenticación con `auth0-utils`, utilice la librería `postman` descrita a continuación.
 
 ```html
 <dependency>
