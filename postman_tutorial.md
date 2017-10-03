@@ -190,7 +190,7 @@ la librería `postman-simple` no incluye autenticación con auth0. Si su proyect
 ```html
 <dependency>
             <groupId>co.edu.uniandes.csw</groupId>
-            <artifactId>postman-simple</artifactId>
+            <artifactId>postman</artifactId>
             <version>1.0</version>
 </dependency>
 ```
@@ -227,7 +227,9 @@ public class BookStoreIT {
     public void postman() throws   IllegalArgumentException {
         PostmanTestBuilder tp = new PostmanTestBuilder();
         try {
-            `tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");`
+            ```
+            ` tp.setTestWithoutLogin("backstepbystep-paso5.postman_collection");`
+```java
         } catch (IOException ex) {
             Logger.getLogger(BookStoreIT.class.getName()).log(Level.SEVERE, null, ex);
         }
