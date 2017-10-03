@@ -4,7 +4,7 @@
 * [Variables](#variables)
 * [Tests](#test)
 * [Collecciones](#colecciones)
-* [Colleciones en modo local](#colleciones_en_modo_local)
+* [Colecciones en modo local](#colecciones_en_modo_local)
 * [Libreria postman](#libreria_postman)
 * [Postman y arquillian](#postman_y_arquillian)
 * [Postman y auth0](#postman_y_auth0)
@@ -81,6 +81,88 @@ GET http://localhost:8080/backstepbystep-web/api/authors/{{new_id}}
 Repita la mismos pasos para las demas peticiones (PUT,DELETE,GET) hasta completar una colección que ahora puede nombrar como crud_authors.
 
 ## Colecciones en modo local
+
+* [instalación Nodejs](#instalacion_nodejs) 
+* instalación Newman
+* Preparación de colecciones para la ejecución con Newman
+* Ejecución de Newman en linea de comandos
+* Ejecución de Newman como módulo de Nodejs
+
+### Instalación Nodejs
+Para ejecutar **newman** como módulo de Nodejs debe verificar que tenga **nodejs** instalado, puede hacerlo verificando la versión en la linea de comandos. 
+```shell
+c:\> node -v
+v6.9.5
+```
+las distribuciones de **nodejs** vienen con **npm** que es el gestor de paquetes que necesitamos para la instalación de **newman**
+si no tiene **nodejs** instalado, puede conseguir la distribución para su sistema operativo [aqui](https://nodejs.org/es/download/)
+
+### Instalación de Newman
+Una vez haya verificado que tiene **nodejs** instalado, continuamos con la instalación de **newman**, para esto vaya a la linea de comandos. 
+```shell
+c:/>npm install newman --global 
+``` 
+Verifique la instalación y revise los comandos disponibles.
+```shell
+c:/>newman run -h
+```
+configure varible path para modulos de node
+![path](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/path.png)
+
+### Preparación de colecciones para la ejecución con Newman
+Descargue las colecciones previamente creadas en **postman**.
+
+![exportar](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/postman_export.png)
+
+La manera en que **postman** y **newman** utilizan los headers de las peticiones HTTP **GET**, varia y debemos hacer unos ajustes para que se ejecuten normalmente.
+Para editarlo abra el archivo de colecciones previamente descargado y edite los headers de las peticiones **GET**
+
+```javascript
+	"request": {
+		      "url": "{{host}}/bakers/{{new_id}}",
+                      "method": "GET", 
+		      "header": [], // los headers se envían vacíos 
+		      "body": {}, 
+		      "description": "baker instance"
+			},
+		      "response": []
+		}
+```
+## Ejecución de Newman en linea de comandos
+
+Ahora que ha editado la colección puede validarla en la línea de comandos.
+
+```shell
+c:/>newman run sample-collection.json
+```
+
+Si la colección depende de un `environment` creado en postman debe incluirlo en el comando
+
+```shell
+c:/>newman run sample-collection.json -e sample_environment.json
+```
+**newman** ejecutará las colecciones y obtendrá los resultados en la linea de comandos. 
+**la aplicación debe estar corriendo**
+
+![newman terminal](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/lineacomandos.png)
+
+## Ejecución de Newman como módulo de Nodejs
+
+**newman** puede se fácilmente usado como un módulo de **nodejs**. Todas las funcionalidades que se encuentran en CLI estan disponibles para programarse desde un archivo nodejs. **Incluya la ruta completa a los archivos(json) de colecciones y environment**
+```javascript
+
+var newman = require('newman'); // require newman in your project 
+ 
+newman.run({
+
+    collection: require('sample-collection.json'), //incluya la ruta completa a los archivos de colecciones
+    environment: require('sample-environment.json'),//incluya la ruta completa a los archivos de colecciones
+}, function (err) {
+    if (err) { throw err; }
+    console.log('collection run complete!');
+});
+```
+
 ## Libreria postman
 ## Postman y arquillian
 ## Postman y auth0
