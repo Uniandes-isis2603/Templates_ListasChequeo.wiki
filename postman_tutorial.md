@@ -15,8 +15,9 @@ Como primer paso vamos a crear pruebas en la plataforma de postman y ejecutar la
 
 A continuación dirijase a postman y ejecute una petición
 
+![postman](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.04.09%20p.m..png)
 
-
+Como puede ver el servicio respondió correctamente en status `200`
 
 ## Variables
 ## Test
