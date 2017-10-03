@@ -25,6 +25,12 @@ Cuando utilizamos información que será utilizada en gran cantidad de peticione
 
 ![manage environment](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.15.19%20p.m..png)
 
+A continuación seleccione add
+
+![environment](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.18.50%20p.m..png)
+
+Puede crear una variable llamada **host** que se repetirá en las peticiones de sus colecciones
+
 
 
 ## Variables
