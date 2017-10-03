@@ -316,6 +316,9 @@ public class BookStoreIT {
 
 }
 ```
+La instrucción `tp.setTestWithLogin("backstepbystep-paso5.postman_collection","postma_env");` sirve para especificar el nombre de la colección y el environment que se va a correr con `Newman`, la colección y el environment deben estar en la ruta `proyecto>proyecto.api>collections`.
+
+El **environment** debe tener las variables que se utilizan en la colección como `host,username,password`
 
 ```json
 {
@@ -343,3 +346,180 @@ public class BookStoreIT {
 	"timestamp": 1497218141355
 }
 ```
+
+
+En la colección postman tenemos 3 variables que se declaran en el environment que son {{host}}, {{username}} y {{password}}
+Las variables username y password se utilizan en la primera petición que es Login y sirven para obtener el id_token que será utilizado en el resto de las peticiones.
+como puede ver en la siguiente colección
+
+```json
+
+{
+	"variables": [],
+	"item": [{
+		"request": {
+			"method": "POST",
+			"header": [{
+				"description": "",
+				"value": "application/json",
+				"key": "Content-Type"
+			}],
+			"description": "",
+			"body": {
+				"mode": "raw",
+				"raw": "{\"userName\": \"{{username}}\", \"password\": \"{{password}}\"}"
+			},
+			"url": "{{host}}/users/login"
+		},
+		"response": [],
+		"name": "login",
+		"event": [{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": ["console.log(responseBody);", "var data = JSON.parse(responseBody);", "postman.setGlobalVariable(\"id_token\",postman.getResponseHeader(\"id_token\"));", ""]
+			}
+		}]
+	}, {
+		"request": {
+			"method": "POST",
+			"header": [{
+				"description": "",
+				"value": "application/json",
+				"key": "Content-Type"
+			}, {
+				"description": "",
+				"value": "id_token={{id_token}}",
+				"key": "Cookie"
+			}, {
+				"description": "",
+				"value": "username={{username}}",
+				"key": "Cookie"
+			}],
+			"description": "",
+			"body": {
+				"mode": "raw",
+				"raw": "{\"name\":\"v3yH1UIBLr\",\"id\":\"581985502082200\"}"
+			},
+			"url": "{{host}}/categorys"
+		},
+		"response": [],
+		"name": "categorys create",
+		"event": [{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": ["console.log(responseBody);", "var data = JSON.parse(responseBody);", "postman.setGlobalVariable(\"new_id\",data.id);", "postman.setGlobalVariable(\"new_type\",data.type);", "", ""]
+			}
+		}]
+	}, {
+		"request": {
+			"method": "GET",
+			"header": [{
+				"description": "",
+				"value": "id_token={{id_token}}",
+				"key": "Cookie"
+			}, {
+				"description": "",
+				"value": "username={{username}}",
+				"key": "Cookie"
+			}],
+			"description": "list all categorys",
+			"body": {},
+			"url": "{{host}}/categorys"
+		},
+		"response": [],
+		"name": "categorys list",
+		"event": [{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": ["var data= JSON.parse(responseBody);", "tests[\"Status code is 200\"] = responseCode.code === 200;", "tests[\"categorys count\"] = data.length >= 0;", ""]
+			}
+		}]
+	}, {
+		"request": {
+			"method": "GET",
+			"header": [{
+				"description": "",
+				"value": "id_token={{id_token}}",
+				"key": "Cookie"
+			}, {
+				"description": "",
+				"value": "username={{username}}",
+				"key": "Cookie"
+			}],
+			"description": "find categorys",
+			"body": {},
+			"url": "{{host}}/categorys/{{new_id}}"
+		},
+		"response": [],
+		"name": "categorys find",
+		"event": [{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": ["console.log(responseBody);", "var data = JSON.parse(responseBody);", "tests[\"Status code is 200\"] = responseCode.code === 200;", ""]
+			}
+		}]
+	}, {
+		"request": {
+			"method": "PUT",
+			"header": [{
+				"description": "",
+				"value": "application/json",
+				"key": "Content-Type"
+			}, {
+				"description": "",
+				"value": "id_token={{id_token}}",
+				"key": "Cookie"
+			}, {
+				"description": "",
+				"value": "username={{username}}",
+				"key": "Cookie"
+			}],
+			"description": "",
+			"body": {
+				"mode": "raw",
+				"raw": "{\"name\":\"4QyVaPPmsv\",\"id\":\"581985528852000\"}"
+			},
+			"url": "{{host}}/categorys/{{new_id}}"
+		},
+		"response": [],
+		"name": "categorys edit",
+		"event": [{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": ["console.log(responseBody);", "var data = JSON.parse(responseBody);", "tests[\"Status code is 200\"] = responseCode.code === 200;", ""]
+			}
+		}]
+	}, {
+		"request": {
+			"method": "DELETE",
+			"header": [{
+				"description": "",
+				"value": "id_token={{id_token}}",
+				"key": "Cookie"
+			}, {
+				"description": "",
+				"value": "username={{username}}",
+				"key": "Cookie"
+			}],
+			"description": "",
+			"body": {},
+			"url": "{{host}}/categorys/{{new_id}}"
+		},
+		"response": [],
+		"name": "categorys delete"
+	}],
+	"info": {
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"name": "crud_Bakery",
+		"description": "",
+		"_postman_id": "37ed5853-1bdf-50a9-61a5-aeaf3c5a5a82"
+	}
+}
+```
+
+
