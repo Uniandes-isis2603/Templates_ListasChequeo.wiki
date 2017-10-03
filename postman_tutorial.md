@@ -11,6 +11,10 @@
 ## Pruebas Postman
 Como primer paso vamos a crear pruebas en la plataforma de postman y ejecutar las peticiones verificando que los resultados sean correctos. Despliegue el proyecto para que los servicios esten disponibles para los request desde postman.
 
+![proyecto](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%202.56.38%20p.m..png)
+
+A continuación dirijase a postman y ejecute una petición
+
 
 
 
