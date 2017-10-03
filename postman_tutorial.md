@@ -33,11 +33,23 @@ Puede crear una variable llamada **host** que se repetirá en las peticiones de 
 
 ![host](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/commit/990c483f96d71fb793fa387fdc50213ce1be0a33)
 
-ahora en su petición,  reemplace `http://localhost:8080/backstepbystep-web/api` con **{{host}}** , para que quede de esta forma `{{host}}/authors`
-
+Ahora en su petición,  reemplace `http://localhost:8080/backstepbystep-web/api` con **{{host}}** , para que la petición quede de esta forma `{{host}}/authors`
 
 ## Variables
-Postman permite que utilicemos variables para concatenar resultados. Para crear variables 
+Postman permite que utilicemos variables para concatenar resultados. Para crear variables desde `manage environments` seleccione **globals** 
+
+![globals](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.18.50%20p.m..png)
+
+Una variable global sirve por ejemplo para reutilizar el id de un registro que acaba de crear con una petición post, en una petición get, update, o delete.
+
+Para inicializar la variable debe obtener el valor del **id** del `response` de la petición. Para esto dirijase a la pestaña tests de la petición
+
+
+
+
+
+
+
 ## Test
 ## Colecciones
 ## Colecciones en modo local
