@@ -44,14 +44,42 @@ Una variable global sirve por ejemplo para reutilizar el id de un registro que a
 
 Para inicializar la variable debe obtener el valor del **id** del `response` de la petición. Para esto dirijase a la pestaña tests de la petición
 
+![test](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.38.32%20p.m..png)
 
-
-
-
-
+Como puede ver, se actualiza el valor de las variables globales con el valor obtenido del `response`
 
 ## Test
+Los test sirven para condicionar el resultado de la petición según los datos obtenidos en la respuesta
+```javascript
+console.log(responseBody);
+var data = JSON.parse(responseBody);
+postman.setGlobalVariable("new_id",data.id);
+postman.setGlobalVariable("new_type",data.type);
+tests["bakers name"]=data.name==="john";
+```
+En la petición se verifica que el nombre en la respuesta sea `John`
+
 ## Colecciones
+Teniendo en cuenta los pasos podríamos concatenar las peticiones haciendo uso de las variables globales 
+
+```html
+POST http://localhost:8080/backstepbystep-web/api/authors
+```
+
+y en tests, inicialice la variable `new_id` para que contenga el valor de author que acaba de crear
+
+```javascript
+var data = JSON.parse(responseBody);
+postman.setGlobalVariable("new_id",data.id);
+```
+a continuación , puede concatenar una petición `GET` haciendo uso de la variable global `new_id` y así obtener el registro que creo en la petición anterior.
+
+```html
+GET http://localhost:8080/backstepbystep-web/api/authors/{{new_id}}
+```
+
+Repita la mismos pasos para las demas peticiones (PUT,DELETE,GET) hasta completar una colección que ahora puede nombrar como crud_authors.
+
 ## Colecciones en modo local
 ## Libreria postman
 ## Postman y arquillian
