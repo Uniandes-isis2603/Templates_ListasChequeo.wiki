@@ -23,6 +23,8 @@ Como puede ver el servicio respondió correctamente con status `200 ok`
 ## Environment
 Cuando utilizamos información que será utilizada en gran cantidad de peticiones podemos almacenar esta informacion en las variables de un `environment` . Para crear un `environment` dirijase a **manage environments** haciendo clic en el icono de configuración de la parte superior derecha de la pantalla.
 
+![manage environment](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.15.19%20p.m..png)
+
 
 
 ## Variables
