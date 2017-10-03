@@ -31,6 +31,9 @@ A continuación seleccione add
 
 Puede crear una variable llamada **host** que se repetirá en las peticiones de sus colecciones
 
+![host](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/commit/990c483f96d71fb793fa387fdc50213ce1be0a33)
+
+ahora en su petición,  reemplace `http://localhost:8080/backstepbystep-web/api` con **{{host}}** , para que quede de esta forma `{{host}}/authors`
 
 
 ## Variables
