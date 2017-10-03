@@ -60,7 +60,7 @@ tests["bakers name"]=data.name==="john";
 En la petición se verifica que el nombre en la respuesta sea `John`
 
 ## Colecciones
-Teniendo en cuenta los pasos podríamos concatenar las peticiones haciendo uso de las variables globales 
+Teniendo en cuenta los pasos anteriores podríamos concatenar las peticiones haciendo uso de las variables globales 
 
 ```html
 POST http://localhost:8080/backstepbystep-web/api/authors
