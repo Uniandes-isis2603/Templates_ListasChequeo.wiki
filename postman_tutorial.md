@@ -1,7 +1,8 @@
 # Postman
 * [Pruebas en plataforma postman ](#pruebas_postman)
-* [variables](#variables)
-* [tests](#test)
+* [Environment](#environment)
+* [Variables](#variables)
+* [Tests](#test)
 * [Collecciones](#colecciones)
 * [Colleciones en modo local](#colleciones_en_modo_local)
 * [Libreria postman](#libreria_postman)
@@ -17,9 +18,15 @@ A continuación dirijase a postman y ejecute una petición
 
 ![postman](https://github.com/Uniandes-isis2603/Templates_ListasChequeo/blob/master/imagenes/Captura%20de%20pantalla%202017-10-03%20a%20la(s)%203.04.09%20p.m..png)
 
-Como puede ver el servicio respondió correctamente en status `200`
+Como puede ver el servicio respondió correctamente con status `200 ok`
+
+## Environment
+Cuando utilizamos información que será utilizada en gran cantidad de peticiones podemos almacenar esta informacion en las variables de un `environment` . Para crear un `environment` dirijase a **manage environments** haciendo clic en el icono de configuración de la parte superior derecha de la pantalla.
+
+
 
 ## Variables
+Postman permite que utilicemos variables para concatenar resultados. Para crear variables 
 ## Test
 ## Colecciones
 ## Colecciones en modo local
