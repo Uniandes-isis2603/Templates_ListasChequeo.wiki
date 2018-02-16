@@ -5,10 +5,6 @@
 * [Listado de Requerimientos Funcionales](Listado-de-Requerimientos)
 * [Documentación un Caso de Uso](Documentación-Caso-de-Uso)
 
-## Documentación API REST
-
-* [Listado API REST](api rest)
-* [API REST de un recurso](apirestrecurso)
 
 # Listas de Chequeo
 * [Implementación Servicios Rest](lqrest)
