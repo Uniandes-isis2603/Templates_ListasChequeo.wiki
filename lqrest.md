@@ -2,15 +2,20 @@
 
 
 |  Elemento por revisar|   Descripción   |  Comentario |
-:--------------------|:------------|:--------|
+|:--------------------|:------------|:--------|
 | **DTO: Cada clase DTO debe:**| | |
 | - Implementar serializable| | |
-| - Estar anotada con ``@XmlRotElement``|  |
-| - Tener un constructor por defecto | |
-| - Tener un constructor que recibe un entity y que copia sus valores al dto. | Se debe Preguntar si el objeto que recibe no es null | |
-| - Los tipos de los atributos deben ser serializables| Por ejemplo Long y no long | |
+| - Tener un constructor sin parámetros | |
+| - Los tipos de los atributos deben ser serializables| Por ejemplo Long y no long. Integer y no int  | |
 | - Tener setter/getter para cada atributo| | |
+| - Si ya se está conectando con la lógica, se debe tener un constructor que recibe un entity y que copia sus valores al dto. | Se debe Preguntar si el objeto que recibe no es null | |
 | - Tener un método ``toEntity``| Crea un nuevo entity (``new``), le copia los atributos de ``this`` y lo retorna| |
+| **DetailDTO: Cada clase DetailDTO debe:**| | |
+| - Tener un constructor sin parámetros e invocar super() | |
+| - Los tipos de los atributos deben ser o de un tipo XyzDTO o de una Colección. En este caso de ser de tipo List<XyzDTO>| 
+| - Tener setter/getter para cada atributo. En el caso de los atributos colección los tipos de retorno y de los parámetros deben ser List<XyzDTO>. | | |
+| - Si ya se está conectando con la lógica, se debe tener un constructor que recibe un entity y que copia sus valores al dto. Se invoca al super() | Se debe Preguntar si el objeto que recibe no es null | |
+| - Tener un método ``toEntity``| Crea un nuevo entity (``new``), le copia los atributos de ``this`` y lo retorna. Se invoca super()| |
 | **Resource: Cada clase Resource debe:**| | |
 | - Tener al comienzo la anotación del @Path al que corresponde el recurso| A menos que sea un subrecurso o | | 
 | | que la anotación esté en cada método lo que noes una buena práctica| |
