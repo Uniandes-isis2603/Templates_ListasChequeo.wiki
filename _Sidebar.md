@@ -9,6 +9,7 @@
 # Listas de Chequeo
 * [Implementación Servicios Rest](lqrest)
 * [Implementación Lógica](lqlogica)
+* [Implementación de la Persistencia](lqpersistencia)
 * [Diseño de Interfaz de Usuario](ui-design)
  
 # Tutorial Postman
